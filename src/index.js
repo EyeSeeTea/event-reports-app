@@ -265,9 +265,10 @@ function initialize() {
        if (sortingId && sortingId === 'total') {
 
             // sort pivot table based on totals
-            layout.sort(pivotTable);
+            layout.sort(_table);
 
-            // reinitialize pivot table values due to sorting
+            // the axes are built in the constructor, so recreate the table to apply the new row order
+            _table = new table.PivotTable(refs, layout, _table.response, _table.options);
             _table.initialize();
         }
 
