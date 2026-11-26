@@ -184,11 +184,17 @@ function initialize() {
             };
 
             let renderSafely = (filterNoData) => {
-                try {
-                    renderTable(createTable(filterNoData), layout, sortingId);
-                } catch (error) {
-                    handleRenderError(error);
-                }
+                // afterLoad() already removed the mask when the dialog opened. Mask again and defer the
+                // render until after the next paint, otherwise the page freezes without a loading indicator.
+                uiManager.mask();
+
+                requestAnimationFrame(() => setTimeout(() => {
+                    try {
+                        renderTable(createTable(filterNoData), layout, sortingId);
+                    } catch (error) {
+                        handleRenderError(error);
+                    }
+                }, 0));
             };
 
             let cancelRender = () => {
